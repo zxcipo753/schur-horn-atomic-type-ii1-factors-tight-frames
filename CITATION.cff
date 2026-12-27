@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using the results or the accompanying verification script."
+title: "Exact multivariable Schur–Horn theorems for atomic laws in type II₁ factors and two-component tight frames"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+version: 1.0.0
+date-released: "2026-12-28"
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "Exact multivariable Schur–Horn theorems for atomic laws in type II₁ factors and two-component tight frames"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+    - family-names: Peng
+      given-names: Qian
+  year: 2026
+  month: 12
+  date-published: "2026-12-28"
+  version: 1.0.0

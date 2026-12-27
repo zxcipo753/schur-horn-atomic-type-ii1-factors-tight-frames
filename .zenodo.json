@@ -1,0 +1,28 @@
+{
+  "title": "Exact multivariable Schur–Horn theorems for atomic laws in type II₁ factors and two-component tight frames",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-28",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "<p>For a bounded commuting self-adjoint tuple with finite or countably atomic joint spectral law in an arbitrary type II₁ factor, convex order characterizes the exact joint diagonals of its unitary orbit in any fixed masa. The target may have diffuse law. A transport with countably many conditional affine spaces gives a sufficient condition for more general sources. The classification for general diffuse joint spectral measures remains open.</p><p>For normal operators with three noncollinear spectral values on separable Hilbert space, the paper gives a boundary reduction, finite-section criteria and a quantitative obstruction to joint attainment. These results characterize tight frames with prescribed component norms in two orthogonal summands and prescribed excess. The accompanying Python script checks finite identities and examples using exact arithmetic.</p>",
+  "keywords": [
+    "Schur–Horn theorem",
+    "type II₁ factors",
+    "maximal abelian self-adjoint subalgebras",
+    "convex order",
+    "unitary orbits",
+    "normal operators",
+    "tight frames"
+  ],
+  "language": "eng"
+}

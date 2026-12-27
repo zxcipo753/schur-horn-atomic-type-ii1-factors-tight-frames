@@ -1,0 +1,1773 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.54in,
+            headheight=14pt,headsep=17pt,footskip=29pt,centering]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Exact multivariable Schur-Horn theorems for atomic laws in type II1 factors and two-component tight frames},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Unitary orbits, joint diagonals and tight frames},
+  pdfkeywords={Schur-Horn theorem, masa, convex order, normal operator, tight frame}
+}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{corollary}{Corollary}
+\newtheorem*{criterion}{Edge criterion}
+\theoremstyle{definition}
+\newtheorem*{example}{Example}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\sa}{\mathrm{sa}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\thmref}[1]{Theorem~\ref{#1}}
+\newcommand{\lemref}[1]{Lemma~\ref{#1}}
+\pagestyle{myheadings}
+\markboth{\normalfont\small\textsc{Peiwei Wu and Qian Peng}}%
+         {\normalfont\small\textsc{Joint diagonals and tight frames}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.4em}
+
+\title{Exact multivariable Schur--Horn theorems\\
+       for atomic laws in type \(\II_1\) factors\\
+       and two-component tight frames}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(A\) be any masa in a type \(\II_1\) factor. For a bounded commuting
+self-adjoint tuple with finite or countably atomic joint law, we prove that
+a tuple in \(A\) is the diagonal of a single unitary conjugate exactly when
+its joint law is dominated by the source law in convex order. The target may have diffuse law.
+The proof splits the source by moments and corrects all coordinates on
+half of the remaining trace at each step. For three noncollinear spectral
+values on a separable Hilbert space, we give a different criterion. Finitely
+many interior rows require one finite unitary and three scalar tests.
+For arbitrary rows we use finite sections of products of positive
+contractions, with a common sequence of cutoffs in specified cases.
+A quantitative obstruction separates joint attainment from attainment of
+every real affine image. The same criteria characterize tight frames with
+prescribed squared norms in two orthogonal summands.
+\end{abstract}
+
+\section*{Introduction}
+
+Fix a family of mutually orthogonal projections with sum one. Which
+functions can occur as their diagonals in a common system of coordinates?
+In a type \(\II_1\) factor every finite list of nonnegative functions in a
+given masa summing to one occurs, provided their integrals agree with the
+traces of the projections. On a Hilbert space with a fixed orthonormal
+basis the analogous rank conditions can be insufficient even for three
+projections of infinite rank. All rows can be positive and every real linear
+combination can have the required diagonal in some basis, yet no one basis
+works for all three.
+
+The distinction already appears for a normal operator with spectral
+values \(0,1,\mathrm i\). Its diagonal determines the three projection
+diagonals by barycentric coordinates. In a factor we can divide each
+spectral projection in arbitrary trace proportions. On a basis, a row
+supported on an edge forces orthogonality conditions on the rows on both
+other edges. We use these two facts to study the exact unitary orbit
+in the two settings.
+
+\paragraph{Background.}
+Kadison's two papers of 2002 \cite{KadI,KadII} treat projection diagonals
+and formulate the factor Carpenter problem. Arveson and Kadison
+\cite{AK} posed the corresponding Schur--Horn problem for a fixed
+masa and a given spectral distribution. Argerami and Massey
+\cite{AM,AMcarp} identified the \(\sigma\)-strong closure of the scalar
+diagonal set by majorization and obtained exact projection lifts under
+additional hypotheses. Dykema, Fang, Hadwin and Smith \cite{DFHS} gave
+an extreme point approach and solved the Carpenter problem for, among
+others, the generator and radial masas in free group factors.
+Ravichandran \cite[Theorems 5.7 and 5.8]{Rav} obtained the scalar
+Schur--Horn theorem with the norm-closed orbit and a unitary realization
+under strict majorization.
+
+Massey and Ravichandran \cite{MR} proved the exact multivariable theorem
+when both tuples have finite joint spectrum, as well as approximation
+results for general tuples. The multivariable Carpenter theorem in
+type \(\II_1\) factors, due to Ali Uyar \cite{Uyar} (December 2026), lifts any
+finite family of positive contractions in the masa to pairwise commuting
+projections. That problem leaves their joint spectral distribution free.
+For instance, if two prescribed diagonals are both \(1/2\), a projection
+\(P\) with this diagonal gives the lifts \((P,P)\) and \((P,1-P)\).
+The traces of the products are \(1/2\) and \(0\), respectively.
+Here the source tuple is fixed. In particular, for commuting projections
+the trace of every joint spectral projection is prescribed.
+Our conclusion in \thmref{thm:atomic} allows countably many atoms and
+arbitrary target functions.
+
+On Hilbert space, Arveson \cite{Arv} found an arithmetic obstruction
+for normal operators of finite spectrum and showed that it is
+incomplete for three points. Kennedy and Skoufranis \cite{KS} studied
+approximate diagonals of normal operators in factors. The scalar
+finite-spectrum theorem of Bownik and Jasper \cite{BJ} bears directly
+on each edge of our triangle. We prove the particular scalar criterion
+we need, keeping track of the multiplicities that pair across a
+compression. For the relation between diagonals, prescribed frame norms
+and the frame operator, see Antezana, Massey, Ruiz and Stojanoff
+\cite{AMRS}.
+
+\paragraph{Results and scope.}
+Section~\ref{sec:factor} first gives a sufficient condition in terms of
+conditional affine spaces (\thmref{thm:transport}). It yields the atomic
+theorem and an exact scalar test with an intertwining condition on the
+deterministic part (\thmref{thm:scalar}). For general diffuse joint
+spectral measures the multivariable classification remains open.
+An example shows why a criterion in terms of the two laws alone
+cannot suffice.
+
+Theorems~\ref{thm:boundary}--\ref{thm:bound} give the triangle criteria
+and an obstruction with a sharp leading constant near a vertex.
+Section~\ref{sec:frames} translates them into frame conditions.
+For fixed vectors, Section~\ref{sec:fractional} treats a remainder with
+a finite-dimensional fractional spectral subspace, and
+Section~\ref{sec:trace} treats a trace-class remainder.
+Section~\ref{sec:extensions} gives a compactness criterion for arbitrary
+bounded operators on separable space and an allocation criterion in
+type \(\II_\infty\). Where a common sequence of cutoffs is required, the
+test is existential and carries no effective bound on the cutoffs.
+
+\section{Joint diagonals in finite factors}\label{sec:factor}
+
+Let \(M\) be a type \(\II_1\) factor with faithful normal tracial state
+\(\tau\), \(A\subset M\) a maximal abelian self-adjoint subalgebra
+(masa) and \(E_A\) the trace-preserving conditional expectation.
+We impose no separability hypothesis. All Hilbert spaces are complex
+and all operators are bounded. Let \(X=(X_1,\ldots,X_D)\) be a commuting
+self-adjoint tuple in \(M\), with \(D<\infty\), and let \(a\in A_{\sa}^D\).
+A normal operator is represented by its real and imaginary parts.
+The joint law of \(X\) assigns a Borel set \(S\subset\R^D\) the mass
+\(\tau(\one_S(X))\).
+
+Set \(B=W^*(1,X)\). A \emph{transport} is a positive unital
+trace-preserving linear map \(L:B\to A\) with \(L(X_i)=a_i\).
+It is normal, since for a bounded increasing net of positive elements
+the two candidate suprema are ordered and have equal trace.
+Its conditional covariance is
+\[
+ C_{ij}=L(X_iX_j)-a_i a_j .
+\]
+It is positive semidefinite almost everywhere by the scalar square
+inequality applied to rational linear combinations. Statements about
+functions are understood modulo null sets. One may use the abelian
+spectral calculus for the indicated entries throughout.
+
+\begin{theorem}[Conditional affine spaces]\label{thm:transport}
+If \(E_A(u^*X_i u)=a_i\) for all \(i\) and some unitary \(u\in M\),
+then a transport exists. Conversely, a transport suffices if there is
+a countable partition of unity in \(A\) on each piece of which
+\[
+                  a(x)+\ran C(x)
+\]
+is a fixed affine subspace of \(\R^D\). In particular, positive definite
+covariance almost everywhere suffices, with no uniform lower bound.
+\end{theorem}
+
+\begin{theorem}[Atomic multivariable Schur--Horn theorem]\label{thm:atomic}
+Suppose \(X=\sum_j\lambda_j P_j\), where the \(\lambda_j\in\R^D\)
+are bounded and the \(P_j\) form a finite or countable partition of
+unity by projections. The following are equivalent.
+\begin{enumerate}
+\item A single unitary \(u\in M\) satisfies \(E_A(u^*X_i u)=a_i\)
+for every coordinate.
+\item There are \(h_j\in A_+\) with \(\sum_jh_j=1\),
+\(\tau(h_j)=\tau(P_j)\) and \(a=\sum_j\lambda_j h_j\).
+\item For every finite family of real affine functions
+\(\ell_l(y)=b_l+c_l\cdot y\),
+\begin{equation}\label{eq:convex}
+ \tau\!\left(\max_{1\le l\le h}\ell_l(a)\right)
+ \le \sum_j\tau(P_j)\max_{1\le l\le h}\ell_l(\lambda_j).
+\end{equation}
+\end{enumerate}
+Thus the exact criterion is convex order of the joint laws. In
+particular, any finite family of positive elements of \(A\) summing to
+one lifts to mutually orthogonal projections summing to one, with
+their traces determined by the given integrals.
+\end{theorem}
+
+The series are strong sums. Atomicity concerns the measure, so the
+joint values may have accumulation points. On a compact set a finite
+convex function on \(\R^D\) can be approximated uniformly from below by
+finite maxima of supporting affine functions. Indeed, take a supporting
+function at each point and use a finite subcover of the sets where the
+error is less than a given tolerance. This explains the convex-order
+formulation of \eqref{eq:convex}.
+
+\begin{theorem}[One coordinate]\label{thm:scalar}
+For \(D=1\) and arbitrary spectral type, exact attainment is equivalent
+to the existence of projections \(p\in A\), \(q\in M\cap\{X\}'\) and a
+partial isometry \(v\in M\) satisfying
+\[
+             v^*v=p,\qquad vv^*=q,\qquad Xv=vap,
+\]
+together with a transport from the algebra generated by \(X(1-q)\)
+in the \(1-q\) corner to \(A(1-p)\) taking \(X(1-q)\) to \(a(1-p)\)
+and having strictly positive variance almost everywhere there.
+Use normalized corner traces and omit empty corners.
+\end{theorem}
+
+We prove \thmref{thm:transport} by constructing a partial isometry from
+each target piece to a source projection of equal trace. The next two
+lemmas allow us to prescribe the necessary compressions and moments.
+
+\subsection{Scalar compressions and simultaneous moment matching}
+
+We recall the corner facts we use. A masa in a type \(\II_1\) factor is
+diffuse, since the entire corner of an atom would commute with the
+masa. In a diffuse finite abelian algebra one can cut a projection to
+any smaller trace. Repeatedly taking the smaller of two nonzero parts
+gives arbitrarily small cuts. A maximal subprojection of trace at most
+the requested trace therefore has that trace, with upper bounds for
+chains supplied by normality. Equal-trace projections in \(M\) are
+equivalent. Indeed, a maximal orthogonal sum of partial isometries
+between them exhausts both, since two nonzero remainders in a factor
+admit a nonzero operator between them and one can take its polar
+decomposition. We also use
+\(\tau(e)-\tau(e\wedge(1-f))\le\tau(f)\), by polar decomposition of \(fe\).
+
+For a nonzero projection \(e\) write
+\(\tau_e(T)=\tau(eTe)/\tau(e)\). For one self-adjoint operator, Cao,
+Fang and Yao \cite{CFY} give a finite partition with scalar
+compressions. We give a simultaneous argument for which a countable
+partition suffices.
+
+\begin{lemma}[Scalar compressions]\label{lem:compression}
+Let \(T=(T_1,\ldots,T_n)\) be a finite self-adjoint tuple in a nonzero
+corner \(eMe\), without a commutativity assumption. There is a finite or
+countable partition of \(e\) by nonzero projections \(f\) satisfying
+\begin{equation}\label{eq:compression}
+                  f T_i f=\tau_e(T_i) f\qquad(1\le i\le n).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Normalize the trace in the corner, subtract the means and take a real
+basis of the span of the centered operators. Relabel this basis as
+\(T_1,\ldots,T_n\). An empty basis requires no cuts. We first produce
+one nonzero projection compressing the centered tuple to zero.
+
+Put \(H=(\sum_i\|T_i\|^2)^{1/2}\). For each real unit vector \(w\),
+the nonzero traceless operator \(w\cdot T\) has a nonzero spectral
+projection on which it is bounded below by some \(2b_w>0\).
+Take a finite subcover of the unit sphere by the balls of radii
+\(b_w/(1+H)\) about \(w\). Denote the centers by \(w_j\), the
+corresponding projections by \(s_j\), their number by \(m\), and the
+least of the selected \(b_w\) by \(b\). For \emph{any} nonzero
+\(f_j\le s_j\), set \(\gamma_j=(\tau_{f_j}(T_i))_i\). Then
+\[
+    \|\gamma_j\|_2\le H,\qquad
+    \max_j w\cdot\gamma_j\ge b\quad(\|w\|_2=1).
+\]
+Consequently the convex hull of the \(\gamma_j\) contains the closed
+ball of radius \(b\) about zero, by separation.
+
+Fix \(\delta>0\). Choose the \(f_j\) successively, each of trace less
+than \(\min_l\tau(s_l)/(2m(n+1))\). Exclude the previous \(f_l\) and
+the range projections of all \(T_i f_l\). Each range costs at most
+\(\tau(f_l)\), so a nonzero part of \(s_j\) remains. Inside it, for
+each \(i\) in turn, cut to a nonzero spectral band of width at most
+\(\delta\) of the current compression of \(T_i\). Earlier interval
+bounds persist under further cuts. Cut all the \(f_j\) to the same
+positive trace and use their final means \(\gamma_j\).
+The cross terms \(f_jT_i f_l\) vanish for \(j\ne l\).
+Identifying these corners with a common algebra \(N\), we have
+\[
+             f_jT_i f_j\ \longleftrightarrow\
+             \gamma_{ji}1+D_{ji},\qquad \|D_{ji}\|\le\delta .
+\]
+
+Choose \(0<t<1\) with \(tH/(1-t)<b\). Give each \(\gamma_j\) weight
+\(t/m\) and use the remaining mass to cancel the mean, using the ball
+above. This gives probability weights \(\beta_j\ge t/m\) of mean zero.
+For each coordinate \(i\), subtract convex representations of
+\(b e_i\) and \(-b e_i\) and divide by \(2b\). The resulting real
+matrix \(R\) satisfies
+\[
+       \sum_j R_{ji}=0,\qquad
+       \sum_j\gamma_j R_{ji}=e_i,\qquad |R_{ji}|\le 1/b .
+\]
+For \(y\in N_{\sa}^n\) in the maximum norm put
+\(H_j(y)=\beta_j\,1_N+\sum_iR_{ji}y_i\).
+On the ball of radius \(bt/(2mn)\) these operators sum to one and
+satisfy \(c\,1_N\le H_j(y)\le1_N\), where \(c=t/(2m)\).
+
+We solve the equations
+\[
+             y_i=-\sum_j H_j(y)^{1/2}D_{ji}H_j(y)^{1/2}.
+\]
+For positive \(U,V\ge c\,1_N\), the formula
+\[
+ \sqrt U-\sqrt V =
+ \int_0^\infty e^{-s\sqrt U}(U-V)e^{-s\sqrt V}\,ds
+\]
+follows by differentiating the integrand with \(U-V\) replaced by
+\(\sqrt U-\sqrt V\). It gives the Lipschitz constant \(1/(2\sqrt c)\)
+for the square root. Thus the right side of the equations is bounded
+by \(m\delta\) and has Lipschitz constant at most
+\(m\delta n/(b\sqrt c)\). The constants determining the ball precede
+the choice of \(\delta\). For sufficiently small \(\delta\) we have
+a contraction of the ball into itself.
+
+At its fixed point the column with entries \(H_j^{1/2}\) is an
+isometry. The compression of the \(i\)-th centered coordinate by this
+column equals
+\(\sum_j\gamma_{ji}H_j+\sum_j H_j^{1/2}D_{ji}H_j^{1/2}=0\).
+Its range projection is the desired nonzero cut.
+Finally take a maximal orthogonal family of such cuts. The compression
+to the remainder still has trace zero in every coordinate, so the
+remainder vanishes by the argument just given. Faithfulness and
+finiteness of the trace give countability.
+\end{proof}
+
+\begin{lemma}[Matching finitely many moments]\label{lem:matching}
+In a diffuse abelian finite von Neumann algebra with faithful normal
+finite trace, let \(\sum_l g_l=1\) be a finite or countable sum of
+positive elements. For a finite list of bounded real functions
+\(z_1=1,z_2,\ldots,z_v\) there is a partition by projections \(G_l\)
+such that \(\tau(G_lz_i)=\tau(g_lz_i)\) for every \(l,i\).
+\end{lemma}
+
+\begin{proof}
+Use the product weak-star topology on the positive unit balls.
+The prescribed integrals and the upper bound one on every finite
+partial sum define a nonempty compact convex set. The integrals
+against \(1\) force the full sum to equal one. Take an extreme point
+by the Krein--Milman theorem. If two of its entries overlap, they
+are both at least some \(\epsilon>0\) on a common nonzero projection.
+Divide it into \(v+1\) nonzero projections. A nonzero real linear
+combination of these annihilates the \(v\) integrals. Scale it to
+norm less than \(\epsilon\), add it to one entry and subtract it
+from the other, and then reverse the signs. Both resulting tuples
+are positive and sum to one. This contradicts extremality. Disjoint
+positive entries with sum one are projections.
+\end{proof}
+
+\subsection{A simultaneous correction in a matrix over a corner}
+
+Fix \(d\ge1\) and put
+\[
+ \begin{gathered}
+ k=6d+1,\qquad r=2d,\qquad q=d,\qquad m=k-r+q=5d+1,\\
+ C_*=dk^2,\qquad \rho=(32C_*)^{-1},\qquad \eps_d=\rho/(8C_*).
+ \end{gathered}
+\]
+We use the maximum of the entry norms for tuples, and the operator
+norm for an entire block matrix. The identity \(r+2m=2k\) will govern
+the trace at successive stages.
+
+\begin{lemma}[Simultaneous correction]\label{lem:correction}
+Let \(N\) be a unital von Neumann algebra. Consider a \(d\)-tuple of
+diagonal matrices in \(M_{r+m}(N)\) whose entries are scalar multiples
+of the identity. The first \(r\) blocks, called old, have vectors
+\(\mu_l\in\R^d\) satisfying
+\[
+              \Big\|\sum_{l=1}^r\mu_l\Big\|_\infty\le2k\eps_d .
+\]
+Of the remaining \(m\) blocks, called fresh, one pair has vectors
+\(e_j,-e_j\) for each \(1\le j\le d\) and the others have vector zero.
+For any \(b_s\in N_{\sa}^d\), \(0\le s<k\), of norm at most \(\eps_d\),
+one unitary change of coordinates produces these \(k\) diagonal
+blocks. The other \(q\) columns of the unitary have range in the fresh
+input space.
+\end{lemma}
+
+\begin{proof}
+In each fresh pair use the normalized sum and difference. Label the
+sum by the frequency \(p_j=j-1\) and the difference by \(h_j\).
+The latter is a spare position. In coordinate \(j\) the fresh matrix
+now consists of the two identity entries joining \(p_j\) and \(h_j\).
+The zero blocks take the remaining frequencies up to \(4d\), and
+the old blocks take frequencies \(4d+1,\ldots,6d\). Thus there are
+\(k\) frequency positions and \(q\) spare positions.
+
+Let \(T_j\) denote the new matrices. Rotate the fresh positions by
+\(e^K\), with \(K^*=-K\) supported on these positions. Then use the
+Fourier columns \((k^{-1/2}\omega^{ls})_{0\le l<k}\) on the
+frequencies, where \(\omega=\exp(2\pi\mathrm i/k)\), leaving the
+spare positions fixed in this last operation. Let \(\Phi(K)\) denote
+the \(k\) resulting diagonal tuples. The constant term at every
+position is \(k^{-1}\sum_l\mu_l\).
+
+Use only the entries \(K_{h_j,p_j+t}=Z_{jt}\) for \(0\le t\le3d\)
+and their negative adjoints. Since \(p_j+3d\le4d-1\), they are all
+fresh. The first variation of \(e^{-K}T_j e^K\) is \(T_j K-KT_j\).
+Taking its Fourier diagonal gives
+\begin{equation}\label{eq:fourier}
+ (D\Phi(0)K)_{js}
+ =\frac1k\sum_{t=0}^{3d}
+       \big(\omega^{ts}Z_{jt}+\omega^{-ts}Z_{jt}^*\big).
+\end{equation}
+Indeed, only the link with \(h_j\) can contribute to the frequency
+block of this commutator. For self-adjoint data \(w_{js}\), put
+\[
+ Z_{j0}=\tfrac12\sum_{s=0}^{k-1}w_{js},\qquad
+ Z_{jt}=\sum_{s=0}^{k-1}\omega^{-ts}w_{js}\quad(1\le t\le3d).
+\]
+The frequencies \(-3d,\ldots,3d\) form a complete residue system
+modulo \(k\). The geometric sum therefore gives \(D\Phi(0)K=w\).
+The real-linear right inverse \(R:w\mapsto K\) has norm at most
+\(d(3d+1)k\le C_*\), by adding the norms of the skew pairs.
+
+Write \(\Phi(K)=\Phi(0)+D\Phi(0)K+\mathcal R(K)\). Only the fresh
+compression of \(T_j\), of norm one, enters the remainder.
+On \(\|K\|\le\rho\), telescope the iterated commutators of degree
+\(n\ge2\) in the exponential series. Unitary conjugation by the
+Fourier matrix and taking diagonal blocks are contractive, giving
+\[
+ \operatorname{Lip}(\mathcal R)
+ \le\sum_{n\ge2}\frac{n2^n\rho^{n-1}}{n!}
+ =2(e^{2\rho}-1)\le8\rho .
+\]
+Consequently \(K\mapsto R(b-\Phi(0)-\mathcal R(K))\) has Lipschitz
+constant at most \(1/4\) and norm at zero at most
+\(3C_*\eps_d=3\rho/8\). It preserves the closed ball and its fixed
+point solves \(\Phi(K)=b\). The spare columns remain in the fresh
+space throughout the construction.
+\end{proof}
+
+\subsection{Iteration on equal-trace blocks}\label{sec:iteration}
+
+We describe the iteration before constructing its input. A block is a
+projection and its mean is the tuple of normalized compression traces.
+Identify projections of the same trace by partial isometries. A
+matrix of such blocks is then a matrix over a common corner. The maps
+we construct go from target to source, so that their adjoints act
+on the left of the source operators.
+
+Work on source and target projections of equal trace, scaling this trace
+to one. Let \(T\) be the source in \(d\) coordinates and \(b\) the
+target in the masa, both of mean zero, with \(\|b\|\le\eps_d\).
+Suppose the following partition of the source by reducing projections
+is given. Write
+\[
+ t_n=\frac{2^{-n}}{2k}\quad(n\ge0),\qquad
+ r t_0+\sum_{n\ge0} m t_n=(r+2m)t_0=1.
+\]
+Initially there are \(r\) old blocks of trace \(t_0\) and mean zero.
+For each stage \(n\) there are \(m\) fresh blocks of trace \(t_n\)
+with the fresh means of \lemref{lem:correction}. Each fresh block is
+itself given in \(r\) reducing parts indexed by \(g=1,\ldots,r\),
+each of trace \(t_n/r\) and with the same mean as its parent.
+
+At stage \(n\) the \(r\) old blocks have trace \(t_n\). They have
+zero cross compressions for every coordinate of \(T\), both with
+each other and with the unused fresh blocks. They may have cross
+terms with previously completed ranges. The remaining target has
+trace \(2kt_n\). Equality of the initial traces and of the traces
+already completed gives equality of the remaining coordinate traces.
+The fresh blocks still unused have total coordinate traces zero.
+Thus, if \(\mu_l\) are the current old means,
+\[
+ \left\|t_n\sum_l\mu_l\right\|_\infty\le 2kt_n\eps_d .
+\]
+
+Split the compression on each old block by \lemref{lem:compression}
+using its own mean. Subdivide the resulting scalar pieces into \(r\)
+lists of trace \(t_n/r\) each, indexed by \(g\). Apply
+\lemref{lem:compression} also to every fresh part at this stage.
+For fixed \(g\), identify each of the \(r+m\) lists with a partition
+of \([0,t_n/r)\) into consecutive half-open intervals of the indicated
+lengths. Their common refinement gives matching traces by further
+cuts. Scalar compression persists under subcuts. Each matched set has
+one piece from each parent block, so its cross compressions vanish.
+There is no assumption on cross terms between two subcuts of the
+same parent.
+
+For each matched set choose \(k\) disjoint target projections in the
+masa of the matching trace, using new projections throughout. Transport
+their restrictions of \(b\) to the common corner. The columns in
+\lemref{lem:correction} now give partial isometries \(v_e\) on the
+chosen target projections \(e\) with
+\(v_e^*T_i v_e=b_i e\). They use target trace \(kt_n\) in all.
+For each \(g\), sum the range projections of the spare columns over
+the sets with this index. The result has trace
+\[
+                    q\,t_n/r=t_n/2=t_{n+1}.
+\]
+These \(r\) projections form the next old blocks. The spare columns
+lie entirely in the fresh parts, and different indices \(g\) use
+disjoint reducing parts. Hence the required cross compressions vanish
+between the new old blocks and also against all later fresh blocks.
+This proves the induction, leaving trace \(2kt_{n+1}\) on each side.
+
+The partial isometries \(v_e\) have mutually orthogonal initial
+projections and mutually orthogonal final projections. Since the
+remaining trace tends to zero, their strong sum \(v\) maps the whole
+target corner onto the source corner. On each completed \(e\),
+bimodularity gives \(e E_A(v^*T_i v)e=b_i e\). These equalities
+determine the expectation on the whole target because it lies in
+the masa.
+
+\subsection{Constructing the reducing partition}
+
+\begin{proof}[Proof of \thmref{thm:transport}]
+An implementing unitary supplies the transport
+\(L(z)=E_A(u^*zu)\) on \(B\). For the converse, choose a masa
+\(B_0\) containing \(B\). We will apply \lemref{lem:matching} once
+in \(B_0\), simultaneously for every piece of the target.
+
+First partition the target by the given affine spaces \(H\). For
+\(d=\dim H>0\), choose an isometry \(J:\R^d\to\R^D\) onto the
+direction space of \(H\). Subdivide the piece countably so that
+\(J^{\mathsf T} C J\ge\eta I_d\) on each new piece for some
+\(\eta>0\) depending on the piece. This is possible by the range
+hypothesis. Fix
+\[
+ R=1+2\Big(\sum_i\|X_i\|^2\Big)^{1/2},\qquad s=\eta/(2R).
+\]
+Positivity and unitality put the target values in the closed convex
+hull of the source values, by testing linear functions in a countable
+dense set of directions. The diameter of this hull is at most \(R\).
+Partition further into cubes so that each coordinate of
+\(J^{\mathsf T}a\) oscillates by at most \(s\eps_d\).
+For \(d=0\) no subdivision is needed.
+
+For a resulting nonzero target projection \(f\), put
+\(w=\tau(f)\), \(\alpha=\tau(fa)/w\). There is \(0\le h_f\le1\)
+in \(B\) determined by
+\[
+                 \tau(h_f z)=\tau(f L(z))\qquad(z\in B).
+\]
+Indeed the positive functional on the right is dominated by \(\tau\)
+on positive elements. Its density in the abelian algebra lies between
+zero and one. Moreover \(\sum_fh_f=1\) by trace preservation.
+Write \(\mathbb E_f z=\tau(h_f z)/w\). Then
+\[
+ \mathbb E_f X=\alpha,\qquad
+ \mathbb E_f\big[(X-\alpha)(X-\alpha)^{\mathsf T}\big]
+   = w^{-1}\tau\!\left(f\big[C+(a-\alpha)(a-\alpha)^{\mathsf T}\big]\right).
+\]
+Here and below the trace of an array is taken entrywise. The quadratic
+form on the right vanishes in all directions normal to \(H\), so the
+source distribution under \(\mathbb E_f\) is supported on \(H\).
+If \(d>0\), set
+\[
+ Y=J^{\mathsf T}(X-\alpha),\qquad
+ \Sigma=\mathbb E_f(YY^{\mathsf T})\ge\eta I_d .
+\]
+On the support of \(h_f\) we have \(\|Y\|_2\le R\).
+Use source coordinates \(Y/s\) and target coordinates
+\(b=fJ^{\mathsf T}(a-\alpha)/s\). Both means are zero and the cube
+condition gives \(\|b\|\le\eps_d\).
+
+For each required block of relative trace \(t\) and mean zero use
+the density \(t h_f\). For a block of relative trace \(t\) and
+mean \(\pm e_j\) use
+\[
+                 t h_f(1\pm s e_j^{\mathsf T}\Sigma^{-1}Y).
+\]
+The factor in parentheses lies between \(1/2\) and \(3/2\) on the
+support and has \(\mathbb E_f\)-mean one. Its first moment against
+\(Y/s\) is \(\pm\Sigma\Sigma^{-1}e_j=\pm e_j\).
+Use \(t=t_0\) for each initial old block and \(t=t_n/r\) for each
+indexed part of a fresh block. Opposite signs occur with equal
+weights. The trace identity in Section~\ref{sec:iteration} therefore
+makes the sum of the densities exactly \(h_f\), pointwise. When
+\(d=0\) keep just \(h_f\).
+
+Over all \(f\) this is a countable partition of unity by functions.
+Apply \lemref{lem:matching} with the list
+\[
+                1,\quad X_i,\quad X_iX_j\qquad(1\le i,j\le D).
+\]
+The resulting projections reduce \(X\) because they belong to \(B_0\).
+They have the prescribed traces and means. They also retain the
+affine support condition, since the integral of each squared normal
+deviation remains zero and the trace is faithful. For \(d=0\) the
+source is therefore scalar on its assigned projection. For \(d>0\),
+Section~\ref{sec:iteration} applies to the sum of the projections
+assigned to \(f\), with trace scaled by \(1/w\). Restoring the
+original coordinates gives the desired expectation on \(f\).
+The strong sum of these maps over \(f\) is a unitary in \(M\).
+\end{proof}
+
+\subsection{From convex order to an exact orbit}
+
+\begin{proof}[Proof of \thmref{thm:atomic}]
+If a unitary works, take \(h_j=E_A(u^*P_j u)\).
+Conversely, any such allocation of functions implies
+\eqref{eq:convex} by the pointwise convexity inequality.
+To deduce the allocation from \eqref{eq:convex}, discard zero
+projections and put \(t_j=\tau(P_j)\).
+
+Consider the set of tuples
+\(\sum_j\lambda_j h_j\) where \(0\le h_j\le1\), \(\tau(h_j)=t_j\)
+and \(\sum_j h_j=1\). It is convex and weak-star compact. Indeed, as
+in \lemref{lem:matching}, finite partial sums bounded by one suffice
+in the compact product. The resulting map into \(A_{\sa}^D\) is
+weak-star continuous. Against a bounded test function the tail in
+each coordinate is bounded by the test norm times
+\(\sup_j\|\lambda_j\|_2\sum_{j>n}t_j\). Truncation of an \(L^1\)
+test function gives the same uniform convergence of the pairings,
+since \(\sum_{j>n} h_j\le1\).
+
+For a finite target partition \(f_l\), write \(w_l=\tau(f_l)>0\) and
+\(a_l=\tau(f_l a)/w_l\). We claim there are masses \(x_{lj}\ge0\)
+such that
+\[
+ \sum_l x_{lj}=t_j,\qquad
+ \sum_jx_{lj}=w_l,\qquad
+ \sum_jx_{lj}\lambda_j=w_l a_l.
+\]
+The attainable row masses and row moments under the column constraints
+form a compact convex set in finite dimension, by summability of
+the \(t_j\) and boundedness of the values. If the prescribed point
+were outside it, strict separation and maximization in each column
+would give affine functions \(\ell_l\) with
+\[
+     \sum_l w_l\ell_l(a_l)>
+              \sum_jt_j\max_l\ell_l(\lambda_j).
+\]
+But the left side is \(\sum_l\tau(f_l\ell_l(a))\), at most
+\(\tau(\max_l\ell_l(a))\). This contradicts \eqref{eq:convex}.
+Consequently \(h_j=\sum_l(x_{lj}/w_l)f_l\) realizes the piecewise
+means. Partitions by cubes approximate \(a\) in norm by such means.
+Compactness gives an exact allocation.
+
+Combine repeated joint values, adding the corresponding functions.
+Then \(L(z)=\sum_j z(\lambda_j)h_j\) defines a transport on \(B\).
+At almost every point the variance of a real linear functional is
+zero exactly when it is constant on the values with positive weight.
+It follows that
+\[
+               a(x)+\ran C(x)
+                =\aff\{\lambda_j:h_j(x)>0\}.
+\]
+Each such hull has a finite affine basis from a countable set. The
+level sets are measurable, for example by testing which finite
+subsets have positive weights and which other values lie in their
+hull. Thus \thmref{thm:transport} applies.
+
+Finally, for positive \(a_i\) summing to one choose a partition by
+projections of traces \(\tau(a_i)\), using diffuseness and allowing
+zero projections. Take coordinate vectors as joint values. The
+functions \(a_i\) give the required allocation and conjugation gives
+the asserted partition.
+\end{proof}
+
+\begin{example}[Two commuting projections]
+Let \(P,Q\in M\) be commuting projections and let \(a,b\in A\) be
+positive contractions with \(\tau(a)=\tau(P)\), \(\tau(b)=\tau(Q)\).
+By \thmref{thm:atomic}, the pair \((a,b)\) is an exact diagonal
+of \((P,Q)\) if and only if
+\[
+         \tau\big((a+b-1)_+\big)\le\tau(PQ)\le\tau\big(\min(a,b)\big).
+\]
+Indeed the four weights for \(11,10,01,00\) must be
+\(h,a-h,b-h,1-a-b+h\). They are nonnegative exactly when
+\((a+b-1)_+\le h\le\min(a,b)\). The given marginals leave only
+\(\tau(h)=\tau(PQ)\) to impose. A constant convex combination of the
+two endpoint functions realizes any intermediate trace. For example,
+if \(a=b\) is a projection of trace \(1/2\), both bounds equal \(1/2\),
+whereas \(a=b=\tfrac12 I\) allows the full interval \([0,1/2]\).
+\end{example}
+
+\begin{proof}[Proof of \thmref{thm:scalar}]
+Given \(Y=u^*Xu\) with \(E_A(Y)=a\), let \(p\) be the zero set of
+\(E_A(Y^2)-a^2\). Bimodularity gives
+\(\|(Y-a)p\|_2^2=\tau(p(E_A(Y^2)-a^2))=0\), with
+\(\|z\|_2^2=\tau(z^*z)\). Thus \(Yp=ap\) and \(p\) reduces \(Y\).
+Take \(v=up\) and \(q=upu^*\). The remaining transport is obtained
+from \(u(1-p)\) and has positive variance almost everywhere.
+Conversely identify the complementary corners by a partial isometry.
+The conditional affine space on the complement is the entire real
+line. Apply \thmref{thm:transport} there and add \(v\).
+\end{proof}
+
+\subsection{Equal laws and different attainability}\label{sec:equal}
+
+The following example explains the spatial condition. Let \(N\) be a
+separably acting type \(\II_1\) factor and \(B_1\subset N\) a masa
+generated by a uniformly distributed self-adjoint \(t\) on \([0,1]\).
+To obtain such a generator, take a countable strongly dense set in the
+projection lattice of the masa, possible by separability on bounded
+sets. Encode the projections as digits \(0,2\) in a ternary expansion.
+The digits are Borel functions of the resulting generator. It has
+no atoms by diffuseness, so its continuous distribution function
+produces a uniform variable, and the quantile function recovers the
+generator almost everywhere.
+
+In \(M=M_2(N)\) take \(A=\diag(B_1,B_1)\) and put
+\[
+ X=\begin{pmatrix}t&0\\0&t\end{pmatrix},\qquad
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ Y=\begin{pmatrix}t/2&0\\0&(1+t)/2\end{pmatrix}.
+\]
+The two real targets \(X,Y\) have the same uniform law. For the normal
+source \(X+\mathrm i Z\), the scalar Hadamard unitary of order two
+attains \(X\). For \(Y\) there is a transport
+\[
+       f(X,Z)\longmapsto \tfrac12\big(f(Y,1)+f(Y,-1)\big).
+\]
+It has covariance \(\diag(0,1)\) everywhere. Its affine spaces are
+vertical lines through a continuously distributed first coordinate.
+
+If \(u\) attained \(Y\), then \(E_A(u^*Xu)=Y\).
+Equality \(\tau(X^2)=\tau(Y^2)\) and orthogonal projection in
+\(L^2(M,\tau)\) would force \(u^*Xu=Y\). Yet \(X\) commutes with the
+scalar matrix units, whereas \(Y\) generates the masa \(A\). Indeed
+the two half intervals recover its diagonal blocks up to a null
+endpoint and either block recovers \(t\) there. The relative
+commutants cannot be conjugate. For every transport to \(Y\) the
+first-coordinate variance has integral zero, hence vanishes almost
+everywhere. Deleting the imaginary part gives the scalar deterministic
+obstruction.
+
+\section{Three noncollinear spectral values}\label{sec:three}
+
+Fix noncollinear \(\lambda_1,\lambda_2,\lambda_3\in\C\).
+On \(\ell^2(I)\), with \(I\) finite or countable, consider a normal
+operator with these values of multiplicities
+\(m_i\in\{0,1,\ldots,\infty\}\), \(\sum_i m_i=|I|\).
+For a candidate diagonal \(z_n\), take the unique real affine
+coordinates \(p_{ni}\) in \(z_n=\sum_i p_{ni}\lambda_i\),
+\(\sum_i p_{ni}=1\). In Sections~\ref{sec:three}--\ref{sec:bound}
+we always require
+\begin{equation}\label{eq:rows}
+          p_{ni}\ge0,\qquad \sum_{i=1}^3p_{ni}=1,\qquad
+                    \sum_{n\in I}p_{ni}=m_i .
+\end{equation}
+Thus every candidate lies in the closed triangle. We refer to its
+barycentric vector as a row and to each spectral subspace as a color.
+
+By uniqueness of the coordinates, realization amounts to finding
+orthogonal projections \(P_i\) summing to the identity with diagonals
+\(p_{ni}\). The trace of each projection gives its rank.
+Equivalently, in the sum of their ranges we seek an
+orthonormal basis \(x_n\) with \(\|P_ix_n\|^2=p_{ni}\).
+A vertex row lies in one color. Remove such rows and restore them
+as pure summands. Computing ranks by \eqref{eq:rows} at the end
+avoids subtraction of infinite cardinals.
+
+\subsection{Divergence and the scalar edge test}
+
+\begin{lemma}[Divergent sums]\label{lem:divergence}
+Suppose \(0\le T\le1\) on a separable Hilbert space and both endpoint
+eigenspaces are infinite-dimensional. If \(0<d_n<1\) and
+\(\sum_n\min(d_n,1-d_n)=\infty\), then \(d\) is a diagonal of \(T\).
+For a finite partition by projections of infinite rank, probability
+rows with \(\sum_n\min_i p_{ni}=\infty\) are jointly realizable.
+\end{lemma}
+
+\begin{proof}
+Choose an orthonormal basis as a list of vectors to approximate by
+the span of the rows we construct. At stage \(j\) approximate each of
+the first \(j\) vectors to distance \(2^{-j}\), spending at least one
+row on each. At a new row let \(v\) be the normalized residual of the
+current vector perpendicular to the earlier rows, or any unit vector
+in their complement if the residual is zero. Set \(t=\min(d_n,1-d_n)\)
+and \(\gamma=\langle Tv,v\rangle\). Take unit endpoint vectors
+\(u_0,u_1\) orthogonal to \(v\) and all earlier rows. Then
+\[
+ x_n=\sqrt t\,v+\sqrt{1-d_n-t(1-\gamma)}\,u_0
+                      +\sqrt{d_n-t\gamma}\,u_1
+\]
+is a unit vector with expectation \(d_n\). Both radicands are
+nonnegative. The squared residual decreases by the factor \(1-t\).
+Divergence makes each stage finite, and the resulting system is
+complete. For a partition take \(t=\min_i p_{ni}\) and add to
+\(\sqrt t\,v\) one vector in each color of squared norm
+\(p_{ni}-t\|P_iv\|^2\), orthogonal to \(v\) and all earlier rows.
+The same argument proves the second assertion.
+\end{proof}
+
+For an edge \(e=\{i,j\}\) with \(i<j\), its open-edge rows have
+\(p_{ni},p_{nj}>0\) and the third coordinate zero. Let \(d\) be the
+list of \(p_{ni}\) on these rows. We need to prescribe the eigenvalues
+in \((0,1)\) of a positive contraction on this row space, with both
+endpoint dimensions free. For a finite multiset \(\Theta\) in
+\((0,1)\), repetitions always count, including in sums.
+
+\begin{criterion}
+Let \(d\) be a finite or countable list in \((0,1)\).
+A positive contraction with diagonal \(d\), fractional eigenvalue
+list \(\Theta\) and only endpoint spectrum on the remaining subspace
+exists precisely under the following test.
+
+If \(\sum_n\min(d_n,1-d_n)=\infty\), the test passes. Otherwise put
+\[
+ S=\{n:d_n\le\tfrac12\},\quad T=\{n:d_n>\tfrac12\},\quad
+ \alpha=\sum_{n\in S}d_n,\quad \beta=\sum_{n\in T}(1-d_n),\quad r=|\Theta|.
+\]
+Require
+\begin{equation}\label{eq:integer}
+ K=\alpha-\beta-\sum_{\theta\in\Theta}\theta\in\Z,\qquad
+              |T|+K\ge0,\qquad |S|-K-r\ge0
+\end{equation}
+and, for each \(t\in\Theta\), require
+\begin{equation}\label{eq:tent}
+  \sum_n\phi_t(d_n)\ge\sum_{\theta\in\Theta}\phi_t(\theta),
+      \qquad \phi_t(x)=\min\{(1-t)x,t(1-x)\}.
+\end{equation}
+Adding a finite integer to an infinite count leaves it infinite.
+Either list may be empty.
+\end{criterion}
+
+\begin{proof}
+In the divergent case add infinite endpoint spaces to the fractional
+part and apply \lemref{lem:divergence}. In the summable case write a
+realizing contraction as \(P+F\), where \(P\) projects onto its
+one-eigenspace and \(F\) is the finite-rank fractional part. In the
+decomposition by \(S,T\), both \(P_{SS}\) and \(I-P_{TT}\) are
+positive trace class, as follows by summing their diagonal entries.
+We obtain
+\[
+                K=\Tr P_{SS}-\Tr(I-P_{TT}).
+\]
+For \(B=P_{ST}\) the projection relations give
+\[
+ P_{SS}B=B(I-P_{TT}),\qquad BB^*=P_{SS}-P_{SS}^2,\qquad
+ B^*B=P_{TT}-P_{TT}^2 .
+\]
+Thus \(B\) and \(B^*\), scaled by \(1/\sqrt{\theta(1-\theta)}\),
+identify the fractional eigenspaces at \(\theta\) of \(I-P_{TT}\)
+and \(P_{SS}\). Their contributions cancel, proving integrality.
+For finite \(T\), the trace of \(P+F\) gives \(|T|+K\) ones.
+For finite \(S\), its complement gives \(|S|-K-r\) zeros.
+Concavity of \(\phi_t\) on each row's spectral distribution gives
+\eqref{eq:tent} after summation.
+
+We first recall the finite rotation argument of Horn \cite{Horn}. For decreasing
+lists \(x,y\) in \([0,1]\) of equal length and total sum, the tent
+inequalities for \(x\) against \(y\) need only be checked at the
+interior entries of \(y\). As a function of \(t\) the difference of
+the two tent sums is concave on each intervening interval and zero
+at the outer endpoints \(0,1\). Now
+\[
+ \phi_t(u)=(1-t)u-(u-t)_+,\qquad
+ \sum_{i=1}^l x_i=\min_{0\le t\le1}
+                    \left(lt+\sum_i(x_i-t)_+\right).
+\]
+Hence every upper partial sum for \(x\) is bounded by the corresponding
+one for \(y\). If the length is at least two, choose \(j\) with
+\(y_j\ge x_1\ge y_{j+1}\), possible since \(x_1\) is at least the
+common average. Rotate these two directions to give \(x_1\), leaving
+compressed value \(y_j+y_{j+1}-x_1\) at position \(j\) in the
+remaining list. For lengths below \(j\) the remaining leading entries
+each dominate \(x_1\). For longer sums subtract \(x_1\) from the
+original inequality of the next length. Induction gives the desired
+basis, with lengths zero and one immediate.
+
+We now reduce the summable case to this argument, leaving every
+finite list unchanged. On an infinite \(S\) combine a remote
+tail into a single entry \(A_1\) equal to its sum, less than \(1/2\)
+and all members of \(\Theta\). On an infinite \(T\) combine a tail
+into \(1-B_1\), where \(B_1\) is its sum of deficits, so \(1-B_1\)
+exceeds \(1/2\) and all members of \(\Theta\). Leave enough initial
+entries that the finite count inequalities in \eqref{eq:integer}
+still hold. These replacements preserve \(K\) and the tent sums at
+\(\Theta\) by linearity near the endpoints. With \(S',T'\) denoting
+the new finite index sets, take the list \(y\) consisting of
+\(\Theta\), \(|T'|+K\) ones and \(|S'|-K-r\) zeros. The length and
+sum agree with the reduced diagonal, so the finite argument applies.
+
+To expand \(A_1\), adjoin zero directions and choose a basis of their
+sum with the aggregate direction having squared overlaps \(d_n/A_1\)
+with that direction. This amounts to completing a unit vector to a
+basis. The compression to this subspace is \(A_1\) times a rank-one
+projection, regardless of its links to the other directions.
+Expand \(1-B_1\) in the same way for the complementary contraction
+by adjoining ones. This proves the criterion.
+\end{proof}
+
+When \(\Theta\) is empty this recovers the projection-diagonal test of
+Kadison \cite{KadI,KadII}. For \(\Theta\ne\varnothing\), the fractional
+multiplicities will come from a complementary subspace.
+
+\subsection{Finitely many interior rows}
+
+Call a row interior if its three coordinates are positive, and a
+boundary row otherwise. Write \(\Delta\) for the probability triangle
+in \(\R^3\).
+
+\begin{theorem}[Boundary reduction]\label{thm:boundary}
+Suppose the number \(h\) of interior rows is finite and enumerate them
+as \(n_1,\ldots,n_h\). Under \eqref{eq:rows} the diagonal is attainable
+if and only if there are \(v_1,\ldots,v_h\in\partial\Delta\) and a
+complex unitary \(W\) of order \(h\) such that
+\begin{equation}\label{eq:marks}
+          p_{n_s i}=\sum_{l=1}^h|W_{sl}|^2v_{li}
+                \qquad(1\le s\le h,\ 1\le i\le3)
+\end{equation}
+and the following three tests pass for this same choice.
+For each \(e=\{i,j\}\), \(i<j\), apply the edge criterion to its
+open-edge list \(d\) with the multiset
+\[
+            \Theta_e=\{1-v_{li}:v_l\text{ lies on the open edge }e\}.
+\]
+Vertices are allowed among the \(v_l\). When \(h=0\) only the three
+projection tests remain.
+\end{theorem}
+
+\begin{proof}
+Remove the vertex summands. In a realization let \(R_e\) be the closed
+span of the rows on the open edge \(e\) and \(H_{ie}\) the closed
+span of their \(i\)-components. If two edges share the color \(i\),
+the inner product of a row on one with a row on the other equals the
+inner product of their \(i\)-components. Thus the corresponding
+component spaces are orthogonal. We obtain mutually orthogonal
+reducing spaces
+\[
+             V_e=H_{ie}\oplus H_{je},\qquad
+             R_e\subset V_e,\qquad L_e=V_e\ominus R_e .
+\]
+The complement of all edge rows is the direct sum of the \(L_e\)
+and the unused subspaces of the individual colors. Its dimension
+is \(h\). On \(L_e\) the two nonzero compressed projections are a
+positive contraction and its complement. Neither has a pure
+eigenvector there, since such a vector would be orthogonal to the
+components spanning its own color space. Diagonalize on each \(L_e\)
+and take bases of the unused pure spaces. Their boundary rows \(v_l\)
+give \eqref{eq:marks} by change of basis.
+
+Apply the projection block identities from the edge criterion to
+\(V_e=R_e\oplus L_e\). The fractional eigenvalues of the first color
+on \(R_e\) are the complements of those on \(L_e\), with matching
+multiplicities. If \(D\) is its compression to \(R_e\), then
+\(D-D^2\) has rank at most \(\dim L_e\), so there is no other
+fractional spectral part. This gives exactly \(\Theta_e\).
+
+Conversely realize the three edge contractions. For each fractional
+eigenvector of eigenvalue \(\theta\) append one direction, and on the
+pair use the projection
+\[
+        \begin{pmatrix}
+          \theta & \sqrt{\theta(1-\theta)}\\
+          \sqrt{\theta(1-\theta)} & 1-\theta
+        \end{pmatrix}
+\]
+and its complement for the two colors. Keep the endpoint spaces pure.
+The appended directions and one pure direction for each vertex
+among the \(v_l\) have joint diagonal \(v_l\) and zero cross
+compressions. Rotating these directions by \(W\) realizes the interior
+rows. Restore the original vertex rows. Equation~\eqref{eq:rows}
+gives the required ranks.
+\end{proof}
+
+One interior row is impossible. For two distinct interior rows the
+line through them determines a chord. Its endpoints must be the two
+boundary vectors in \eqref{eq:marks}, and their sum must equal the
+sum of the given rows. Conversely equality of the sums on this chord
+gives a two-dimensional rotation, subject to the edge tests. Two
+equal rows require a chord with that midpoint. Such a chord always
+exists geometrically, since the difference of the opposite radial
+lengths is continuous and changes sign under a half turn. If all
+three open-edge lists have divergent sums of minima, there are no
+further edge restrictions.
+
+\section{Finite sections for arbitrary rows}\label{sec:sections}
+
+When \(\sum_n\min_i p_{ni}=\infty\), \eqref{eq:rows} forces all
+three ranks to be infinite and \lemref{lem:divergence} realizes the
+rows. Henceforth assume this sum is finite. Put
+\[
+ \Dcal=\left\{e=\{i,j\}:
+    \sum_{n\text{ on the open edge }e}\min(p_{ni},p_{nj})=\infty
+         \right\}.
+\]
+We can set aside the open-edge rows of every \(e\in\Dcal\), together
+with all vertices. Enumerate the remaining rows in any fixed order
+and use \(p_{ni}\) for this reindexed array. In this section all tail
+sums refer to this remaining list. Write
+\[
+ \delta_n^2=\sum_{l>n}\min_i p_{li},\qquad
+ T_{ij}(n)=\sum_{l>n}\min(p_{li},p_{lj})\quad(n\ge0).
+\]
+The first sum is finite. The second can diverge even for
+\(\{i,j\}\notin\Dcal\), because it includes interior rows.
+
+\subsection{An operator reduction}
+
+An effect is an operator \(0\le F\le I\). On the space of the
+remaining rows seek three effects with diagonals \(p_{ni}\) and sum
+\(I\) satisfying
+\begin{equation}\label{eq:relations}
+ \begin{cases}
+ [F_i,F_j]=0\ \text{for all }i,j,\quad F_1F_2F_3=0,
+      &|\Dcal|=3,\\
+ F_iF_j=0\ \text{for every }\{i,j\}\notin\Dcal,
+      &|\Dcal|<3.
+ \end{cases}
+\end{equation}
+Here \([U,V]=UV-VU\).
+
+\begin{lemma}\label{lem:reduction}
+Under \eqref{eq:rows}, the original array is attainable if and only if
+these effects exist.
+\end{lemma}
+
+\begin{proof}
+In a realization, compress to the span of the remaining rows.
+Use the spaces \(V_e,R_e,L_e\) in the proof of
+\thmref{thm:boundary} for the edges in \(\Dcal\) only. This
+decomposition used no finiteness of \(L_e\). On each \(L_e\)
+only two colors occur and they sum to the identity. The unused
+color spaces are pure. This gives \eqref{eq:relations}.
+
+Conversely, even one zero product \(F_iF_j=0\) forces commutation
+of all three effects, by taking adjoints and using \(F_k=I-F_i-F_j\).
+It also forces the triple product to vanish. In either case the joint
+spectral calculus decomposes the space into vertex spaces and
+open-edge spaces with \(e\in\Dcal\). On such an edge let \(F\) be
+the first effect. Adjoin a copy of this summand and use
+\[
+ \begin{pmatrix}
+       F&\sqrt{F(I-F)}\\
+       \sqrt{F(I-F)}&I-F
+ \end{pmatrix}
+\]
+and its complement. These are projections with the required original
+compressions. For each \(e\in\Dcal\), including those with zero
+original summand, also add infinitely many pure directions of both
+of its colors. On the added space of that edge, the compressed first
+projection now has two infinite endpoint eigenspaces.
+\lemref{lem:divergence} supplies a basis with precisely the open-edge
+rows set aside there. The second probability is its complement.
+Restore the vertices. All extra pure directions belong to colors whose
+infinite rank is forced by the original rows on the corresponding edge.
+The final ranks follow from \eqref{eq:rows}.
+\end{proof}
+
+\subsection{Finite tests and their order of quantifiers}
+
+For a matrix \(F\) let \(F[n]\) denote its leading \(n\)-by-\(n\)
+corner. Norms below are operator norms.
+
+\begin{theorem}[Finite sections]\label{thm:sections}
+Assume \eqref{eq:rows} and \(\delta_0<\infty\), with the rows set
+aside as above. If the remaining list is finite, require effects
+with the stated diagonals, sum \(I\) and relations
+\eqref{eq:relations} on that finite space. The empty list passes.
+
+For an infinite remaining list, the diagonal is attainable precisely
+when the following tests pass. For every \(N\ge1\) there must exist
+three positive semidefinite complex matrices \(F_i\) of order \(N\)
+with sum \(I_N\) and diagonals \((p_{li})_{l\le N}\). The same
+matrices must satisfy all the applicable bounds at that length.
+\begin{enumerate}
+\item If \(|\Dcal|=3\), require, for all \(n\le N\) and distinct
+\(i,j,k\),
+\[
+ \|[F_i[n],F_j[n]]\|\le2\sqrt3\,\delta_n,\qquad
+ \|F_i[n]F_j[n]F_k[n]\|\le2\sqrt3\,\delta_n .
+\]
+\item If \(|\Dcal|<3\), use only pairs \(\{i,j\}\notin\Dcal\).
+For each with \(T_{ij}(0)<\infty\), require
+\[
+       \|F_i[n]F_j[n]\|\le\sqrt{2T_{ij}(n)}\qquad(1\le n\le N).
+\]
+If any of these missing pairs have \(T_{ij}(0)=\infty\), choose
+one strictly increasing sequence of integers \(n_s\ge s\)
+\emph{before} quantifying over \(N\). For every such divergent pair
+and every \(s\) with \(n_s\le N\), require
+\[
+             \big\|(F_i[n_s]F_j[n_s])[s]\big\|\le 1/s .
+\]
+\end{enumerate}
+No sequence of cutoffs is needed in the other cases.
+\end{theorem}
+
+\begin{proof}
+First assume a realization by projections \(P_i\). In the first case
+let \(E\) project onto the first \(n\) remaining rows in the full
+space, \(Q=I-E\), and \(A_i=EP_iE\) on this corner. Partition
+\(Q=Q_1+Q_2+Q_3\) by assigning each outside row to a minimizing
+coordinate, breaking ties arbitrarily. All set-aside rows have minimum
+zero. Hence for the Hilbert--Schmidt norms
+\[
+       \|P_l Q_l\|\le\|P_l Q_l\|_{\HS}=:\epsilon_l,\qquad
+       \sum_l\epsilon_l^2=\delta_n^2 .
+\]
+For \(i\ne j\), \(A_i A_j=-EP_i QP_j E\).
+The terms with \(Q_i,Q_j\) cost at most \(\epsilon_i+\epsilon_j\)
+in norm. Substituting \(Q_kP_j E=-Q_k(P_i+P_k)E\) in the remaining
+term shows that \(A_i A_j\) differs from the self-adjoint
+\(EP_i Q_k P_i E\) by at most \(\sum_l\epsilon_l\). Comparison with
+its adjoint bounds the commutator by
+\(2\sum_l\epsilon_l\le2\sqrt3\,\delta_n\).
+
+For distinct indices, orthogonality also gives
+\[
+                A_i A_j A_k=EP_i QP_j QP_k E .
+\]
+In the first \(Q\) keep just \(Q_k\) at cost
+\(\epsilon_i+\epsilon_j\). In the second keep just \(Q_i\) at cost
+\(\epsilon_j+\epsilon_k\). The middle term
+\(Q_kP_jQ_i=-Q_k(P_i+P_k)Q_i\) has norm at most
+\(\epsilon_i+\epsilon_k\). This proves the other bound.
+Taking the leading \(N\) blocks of the realizing projections supplies
+all these inequalities simultaneously.
+
+In the second case take the effects on the remaining space from
+\lemref{lem:reduction}. For a missing pair and \(E\) the first \(n\)
+coordinates of this space, the compressed product equals
+\(-EF_i(I-E)F_jE\). Divide the tail into two parts according to which
+of \(p_{li},p_{lj}\) is smaller. For the part with projection \(Q_i\)
+assigned to \(i\),
+\[
+        \|F_i Q_i\|_{\HS}^2
+          =\Tr(Q_i F_i^2 Q_i)\le\Tr(Q_i F_i Q_i).
+\]
+Use the analogous bound for \(j\) on the other part, then
+Cauchy--Schwarz to give \(\sqrt{2T_{ij}(n)}\).
+For the divergent pairs, the compressed products extended by zero
+converge strongly to \(F_iF_j=0\). Between any fixed finite corners
+this gives norm convergence. For each \(s\) choose \(n_s\) large
+enough for all those pairs and larger than the preceding cutoff.
+The \(N\)-th compressions of the same effects pass the required tests.
+
+Conversely, fix the shared sequence if needed and extract an entrywise
+convergent subsequence of feasible triples as \(N\to\infty\).
+Positivity and sum \(I\) on every fixed prefix give bounded positive
+operators \(F_i\) on the whole remaining space with the prescribed
+diagonals. Each individual bound passes to its fixed finite corner.
+Only now do we take limits of products. The compressions of the
+\emph{limit operators}, extended by zero, converge strongly and are
+uniformly bounded. Their products therefore converge strongly.
+In the first case \(\delta_n\to0\). In the second, the summable pairs
+give zero products by their tail bounds. For every other missing
+pair each fixed entry of the product tends to zero along \(n_s\),
+since it eventually lies in the tested \(s\)-corner. Thus
+\eqref{eq:relations} holds, and \lemref{lem:reduction} finishes the
+proof.
+\end{proof}
+
+In particular the lengths can be set in advance when all three
+edges belong to \(\Dcal\), or when every divergent pair already
+has a divergent open-edge list. The latter condition holds if
+\(\sum_n(1-\max_i p_{ni})<\infty\), since each pair minimum is
+bounded by the summand. For a fixed \(N\) the tests are finite
+real polynomial feasibility conditions with the indicated scalar
+parameters. Indeed, \(\|B\|\le c\) for \(c\ge0\) is equivalent to
+\(c^2I-B^*B\ge0\). The scalar parameters may themselves be infinite
+series evaluated exactly.
+
+\section{A quantitative obstruction}\label{sec:bound}
+
+Fix one interior row, represented in a realization by a unit vector
+\(v\) with probabilities \(a,b,c\), ordered so that \(c\) is largest.
+Return to the full list of rows. Define
+\[
+  T=\sum_{\text{rows other than }v}\min_i p_{ni},\qquad
+  L^2=(1+\sqrt{bc})^2+(1+\sqrt{ac})^2+
+                         (\sqrt{ac}+\sqrt{bc})^2 ,
+\]
+where \(L>0\). The number \(T\) measures how far the other rows lie
+from the boundary in barycentric coordinates.
+
+\begin{theorem}[Cost of an interior row]\label{thm:bound}
+Every realization satisfies
+\begin{equation}\label{eq:cost}
+                   c\sqrt{ab}\le L\sqrt T+\tfrac32 T .
+\end{equation}
+Let \(T_*(a,b,c)\) denote the infimum of \(T\) over all completions
+of the given row, allowing arbitrary multiplicities. Then
+\begin{equation}\label{eq:upper}
+ \left(\frac{\sqrt{L^2+6c\sqrt{ab}}-L}{3}\right)^2
+ \le T_*(a,b,c)\le
+          \frac{1+c-\sqrt{(1+c)^2-4ab}}{2}.
+\end{equation}
+The upper expression is the exact minimum in dimension three.
+The bounds hold also if all three ranks must be infinite. In either
+case
+\[
+                   T_*=(\tfrac12+o(1))ab\qquad(c\to1)
+\]
+uniformly over positive splits \(a+b=1-c\).
+\end{theorem}
+
+\begin{proof}
+Denote the projections by \(P_a,P_b,P_c\), using the subscripts
+as labels even for equal probabilities. We may assume \(T<\infty\).
+Partition \(Q=I-vv^*\) into \(Q_a,Q_b,Q_c\) by a minimizing color
+of each other row. Set \(\epsilon_i=\|P_i Q_i\|_{\HS}\) so that
+\(\sum_i\epsilon_i^2=T\). For \(x=P_av/\sqrt a\), \(y=P_bv/\sqrt b\),
+\[
+               P_cQx=-\sqrt a\,P_cv,\qquad
+               P_cQy=-\sqrt b\,P_cv.
+\]
+The absolute value of their inner product is \(c\sqrt{ab}\).
+Replace these vectors by \(P_cQ_bx\) and \(P_cQ_ay\), respectively.
+The errors have norms at most \(\epsilon_a+\epsilon_c\) and
+\(\epsilon_b+\epsilon_c\), since \(P_a x=x\), \(P_b y=y\).
+The new inner product has modulus at most \(\epsilon_a+\epsilon_b\)
+by \(Q_bP_cQ_a=-Q_b(P_a+P_b)Q_a\). Expanding the new inner product
+about the original one yields
+\[
+ \begin{aligned}
+ c\sqrt{ab}\le{}&\epsilon_a+\epsilon_b+
+       \sqrt{bc}(\epsilon_a+\epsilon_c)+\sqrt{ac}(\epsilon_b+\epsilon_c)\\
+       &+(\epsilon_a+\epsilon_c)(\epsilon_b+\epsilon_c).
+ \end{aligned}
+\]
+The linear terms are at most \(L\sqrt T\). The product is bounded by
+\((\epsilon_a+\epsilon_b+2\epsilon_c)^2/4\le3T/2\).
+This proves \eqref{eq:cost}, and solving the quadratic in \(\sqrt T\)
+gives the lower bound.
+
+For the upper bound take \(v=(\sqrt a,\sqrt b,\sqrt c)\) in \(\C^3\)
+and let \(u,w\) be the orthogonal projections of the first two
+coordinate vectors onto \(v^\perp\). For an orthonormal basis \(y,z\)
+of that plane the two row minima sum to at most
+\[
+ |\langle u,y\rangle|^2+|\langle w,z\rangle|^2
+        =\|w\|^2+\langle(uu^*-ww^*)y,y\rangle .
+\]
+On the plane, the last operator has trace \(b-a\) and determinant
+\(-((1-a)(1-b)-ab)=-c\). Adding its smaller eigenvalue to \(1-b\)
+gives the right side of \eqref{eq:upper}, since
+\((b-a)^2+4c=(1+c)^2-4ab\).
+
+To see optimality in dimension three, minimize over the finite
+choices of which entries to count in the two rows, and then over
+bases. For distinct chosen colors the calculation just made applies
+after permuting the probabilities. The smaller root of
+\(t^2-(1+c)t+ab=0\) increases with \(ab\) and decreases with \(c\),
+so it is best to omit a largest probability. Selecting the same
+color twice costs at least \(1-c\), which dominates the displayed
+upper bound because that bound is at most \(2ab/(1+c)\).
+This proves the minimum claim. Infinite pure summands can be added
+at zero cost.
+
+Rationalizing both sides of \eqref{eq:upper} and dividing by \(ab\)
+bounds the ratio \(T_*/(ab)\) between
+\[
+ \frac{4c^2}{(\sqrt{L^2+6c\sqrt{ab}}+L)^2}
+       \quad\text{and}\quad
+ \frac{2}{1+c+\sqrt{(1+c)^2-4ab}} .
+\]
+Both converge uniformly to \(1/2\), since
+\(\max(a,b)\le1-c\) and \(L^2\to2\).
+\end{proof}
+
+\paragraph{Strictly interior completions.}
+The leading constant remains sharp if every row must be interior and
+each pair sum of minima must diverge. Perturb the minimizing basis
+of \(v^\perp\) by an arbitrarily small rotation to avoid zero entries.
+This is possible because no coordinate functional vanishes identically
+on the plane. For each edge \(\{i,j\}\) add infinitely many mutually
+orthogonal three-dimensional summands. In each, start with the basis
+\[
+        (e_i+e_j)/\sqrt2,\quad (e_i-e_j)/\sqrt2,\quad e_k .
+\]
+Rotate the first and third vectors, then the second and updated third
+vectors, using sine \(t\in(0,1/4)\) and cosine \(u=\sqrt{1-t^2}\).
+With a consistent choice of signs the three rows in order \(i,j,k\)
+are
+\[
+ \begin{pmatrix}
+ u^2/2 & u^2/2 & t^2\\
+ (u-t^2)^2/2 &(u+t^2)^2/2 & t^2u^2\\
+ t^2(1+u)^2/2 & t^2(1-u)^2/2 & u^4
+ \end{pmatrix}.
+\]
+All entries are positive and the first two probabilities in the
+first row exceed \(1/3\). The sum of the three minima is at most
+\(t^2+t^2u^2+1-u^4\le4t^2\). Choose the sines with arbitrarily
+small sum of squares over all summands. This proves the asserted
+sharpness, without determining the unrestricted optimum away from
+the vertex.
+
+\begin{example}[All scalar tests can pass]
+Give \(0,1,\mathrm i\) infinite multiplicity each. Take first the
+uniform row \((1/3,1/3,1/3)\) and then, for each \(n\ge1\), all three
+distinct permutations of
+\[
+      \big(\xi_n,(1-\xi_n)/2,(1-\xi_n)/2\big),\qquad
+                     \xi_n=2^{-n}/10000 .
+\]
+Every row is interior. The three column sums and every pair sum of
+minima diverge. Yet \(L^2=4\) and \(T=3/10000\) at the first row,
+so \eqref{eq:cost} would require the false inequality
+\[
+              \frac19\le 2\sqrt{3/10000}+\frac9{20000}.
+\]
+The strict gap persists under sufficiently small changes of the
+first row and of the total remaining minimum.
+
+For any nonconstant real affine functional on the plane, rescale
+its extreme vertex values to zero and one. In each triple there is
+a row giving probability at least \(1/3\) to each of two vertices
+realizing those extremes. The sum of distances of the resulting
+scalar entries to the nearer endpoint diverges. Both endpoint
+eigenspaces are infinite, so \lemref{lem:divergence} realizes the
+whole scalar sequence for that self-adjoint image. Constant images
+are automatic. The bases for different functionals cannot be chosen
+to coincide.
+\end{example}
+
+\section{Tight frames and prescribed vectors}\label{sec:frames}
+\renewcommand{\thesubsection}{\thesection(\alph{subsection})}
+
+Let \(H\) be finite-dimensional or separable, with \(I\) finite or
+countably infinite. We allow zero vectors. A tight frame of bound
+\(B_0>0\) satisfies \(\sum_{n\in I} f_nf_n^*=B_0 I_H\) strongly.
+Write \(F:\ell^2(I)\to H\) for the normalized synthesis operator,
+\(Fe_n=f_n/\sqrt{B_0}\). Then \(FF^*=I_H\), and \(F^*F\) is a
+projection of rank \(\dim H\). Conversely a projection of this rank
+gives \(F\) upon identifying its range with \(H\). The excess is
+\(\dim\ker F\). Thus the frame operator has the single value \(B_0\)
+on \(H\), and the unnormalized Gramian has values \(B_0,0\) of
+multiplicities \(\dim H\) and the excess, omitting absent values.
+The Parseval case has \(B_0=1\).
+
+\begin{theorem}[Prescribed norms and excess]\label{thm:frame}
+For prescribed squared norms \(B_0 d_n\), a tight frame of bound
+\(B_0\) on \(H\) exists precisely when
+\[
+           0\le d_n\le1,\qquad \sum_n d_n=\dim H
+\]
+and the list left after deleting zeros and ones passes the edge
+criterion with \(\Theta=\varnothing\). If excess \(e\) is prescribed,
+require also \(\sum_n(1-d_n)=e\).
+\end{theorem}
+
+\begin{proof}
+Rows of a projection with diagonal entry zero or one are forced
+eigenvectors, since \(\langle Pe_n,e_n\rangle=\|Pe_n\|^2\).
+Apply the edge criterion to the remaining rows and restore the
+eigenvectors. The two sums give the ranks of the projection and
+its complement. The normalized synthesis description proves both
+directions.
+\end{proof}
+
+For the fixed-vector problems below, let \(g_l\) be a finite or
+countable list of given vectors in \(H\). Require the bounded
+strong sum and define the remainder by
+\[
+                 G=\sum_l g_lg_l^*\le B_0 I_H,\qquad
+                 S=I_H-G/B_0 .
+\]
+Now \(F\) denotes only the normalized synthesis of the \emph{new}
+vectors on their index space \(D\), with prescribed squared norms
+\(B_0d_n\). The completion equations are
+\(FF^*=S\) and \(\|Fe_n\|^2=d_n\).
+Write \(\supp K=(\ker K)^\perp\) for the support space of a positive
+operator. By polar decomposition the restrictions of \(F^*F\) and \(S\) to
+their supports are unitarily equivalent. Conversely, if a positive
+contraction \(K\) on \(D\) has diagonal \(d\) and the required
+restriction to its support, take \(F=V K^{1/2}\), where \(V\) is the
+corresponding partial isometry from \(\supp K\) to \(\supp S\).
+
+\subsection{A finite-dimensional fractional spectral subspace}\label{sec:fractional}
+
+Suppose \(S\) has a finite-dimensional fractional spectral subspace,
+that is,
+\[
+                   \dim\ran\one_{(0,1)}(S)<\infty .
+\]
+This holds in particular when \(G\) has finite rank. Let \(\Theta\)
+list the eigenvalues on this subspace \emph{with multiplicity}, and
+let \(b_1=\dim\ker(I_H-S)\). The exact conditions are
+\[
+             0\le d_n\le1,\qquad
+             \sum_n d_n=b_1+\sum_{\theta\in\Theta}\theta ,
+\]
+together with the edge criterion for the entries strictly between
+zero and one, using this \(\Theta\). Indeed, a positive contraction with
+a zero or one on the diagonal has the corresponding basis vector as
+an eigenvector. The edge criterion supplies precisely the fractional
+part after these rows are removed. On restoring them, the trace
+identity fixes the full multiplicity at one, even when it is infinite,
+since the fractional part has finite trace. The nullity of the new
+Gramian is free. The polar decomposition above completes the proof.
+
+The dimension hypothesis counts eigenvectors. For example, on an
+infinite-dimensional \(H\), \(S=\tfrac12 I_H\) has only one distinct
+value in \((0,1)\) but lies outside this case.
+
+\subsection{A trace-class remainder}\label{sec:trace}
+
+Suppose \(S\) is trace class. List its positive eigenvalues
+\(\sigma_j\) in decreasing order and pad a finite list by zeros.
+The conditions are \(d_n\ge0\) and
+\[
+            \sum_n d_n=\sum_j\sigma_j,\qquad
+            \sum_{n=1}^l d_n^\downarrow\le\sum_{j=1}^l\sigma_j
+                    \quad(l\ge1),
+\]
+where the left partial sum uses the \(l\) largest requests, with
+zeros appended as needed. Summing the Gramian on a rank \(l\)
+coordinate projection gives necessity. Each positive eigenvalue
+receives weight at most one and the total weight is at most \(l\).
+
+For sufficiency work on the support of \(S\) enlarged by infinitely
+many zero directions and denote the enlarged operator by \(S'\).
+Process the positive requests in decreasing order. Each next request
+is at most the largest remaining eigenvalue and is bracketed by
+successive eigenvalues, since they tend to zero or end with zeros.
+Rotate this pair as in the finite proof of the edge criterion. The
+remaining compression has the required partial-sum inequalities by
+the same induction. If the selected vectors are \(x_n\), equality
+of total traces implies that the compression to their orthogonal
+complement has trace zero. Positivity puts this complement in
+\(\ker S'\), also when the construction is infinite. Thus
+\[
+       \sum_n(S'^{1/2}x_n)(S'^{1/2}x_n)^*=S'.
+\]
+The vectors \(S'^{1/2}x_n\) lie in the original support and have
+squared norms \(d_n\). Restore zero requests, undo the ordering and
+multiply by \(\sqrt{B_0}\).
+
+\subsection{Two prescribed component norms}\label{sec:coupled}
+
+\begin{corollary}[Two-component tight frames]
+Let \(H=H_1\oplus H_2\) with coordinate projections \(\pi_1,\pi_2\).
+Given \(B_0>0\) and numbers \(p_{n1},p_{n2}\), put
+\[
+ p_{n3}=1-p_{n1}-p_{n2},\quad
+ m_i=\dim H_i\ (i=1,2),\quad m_3=\sum_n p_{n3}.
+\]
+There is a tight frame of bound \(B_0\) satisfying
+\(\|\pi_i f_n\|^2=B_0p_{ni}\) for \(i=1,2\) if and only if
+\eqref{eq:rows} holds, \(m_3\) is a nonnegative integer or infinity,
+and the barycentric rows \((p_{n1},p_{n2},p_{n3})\) pass the following
+test. For finitely many interior rows use \thmref{thm:boundary}. In general a divergent
+sum of row minima suffices, and for a finite sum use
+\thmref{thm:sections}. The excess is \(m_3\), which must equal any
+prescribed excess.
+\end{corollary}
+
+\begin{proof}
+For the normalized analysis isometry \(U:H\to\ell^2(I)\),
+\(U\pi_i U^*\) for \(i=1,2\) are orthogonal projections with
+diagonals \(p_{ni}\). The complementary projection has diagonal
+\(p_{n3}\) and range \(\ker U^*\). Conversely, identify each \(H_i\)
+isometrically with the corresponding projection range for \(i=1,2\).
+Their direct sum \(U\) gives \(f_n=\sqrt{B_0}\,U^*e_n\).
+The three-projection criteria now apply.
+\end{proof}
+
+In particular \eqref{eq:cost} constrains every such frame. Taking
+\(B_0=1\) and the first two probabilities of the uniform-row example
+in Section~\ref{sec:bound} precludes a Parseval frame even though all
+separate scalar diagonal tests pass.
+
+\subsection{An unrestricted remainder}\label{sec:rectangular}
+
+Fix orthonormal bases \((e_j)\) of \(D\) and \((u_i)\) of \(H\).
+Write \(E_l^D,E_l^H\) for the projections onto the first \(l\)
+basis vectors, using the full space when shorter. Indices always
+range only over existing vectors. Assume \(0\le S\le I\) and
+\(0\le d_j\le1\). The exact condition is that there be one strictly
+increasing sequence \(n_s\ge s\) such that for every \(N\) there
+exists a rectangular contraction
+\(F_N:E_N^D D\to E_N^H H\) satisfying, whenever \(n_s\le N\),
+\begin{equation}\label{eq:rectangular}
+ \begin{aligned}
+    \big|\|E_{n_s}^H F_N e_j\|^2-d_j\big|
+       &\le 1/s &&(j\le s),\\
+    \big|\langle(F_N E_{n_s}^D F_N^*-S)u_i,u_l\rangle\big|
+       &\le 1/s &&(i,l\le s).
+ \end{aligned}
+\end{equation}
+Extend finite matrices by zero. Necessity follows by truncating an
+exact synthesis after choosing cutoffs by convergence on finite sets.
+Conversely a subsequence converging entrywise gives a contraction
+\(F\), since its restrictions to finite corners are contractive.
+Each fixed cutoff uses only finitely many entries, so its inequalities
+persist. Letting \(s\to\infty\) gives \(\|Fe_j\|^2=d_j\) and
+\(FF^*=S\).
+
+If instead the nullity \(k\) of the new synthesis is specified,
+check \(\dim D=\dim\supp S+k\) and apply \thmref{thm:general} below
+to the basis diagonal of \(S|_{\supp S}\oplus0_k\) identified with
+an operator on \(D\). The polar decomposition proves the equivalence.
+
+\section{General orbit tests and semifinite trace}\label{sec:extensions}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+
+\subsection{An orbit test on separable space}
+
+Let \(M\subset B(H)\) be a unital von Neumann algebra on a separable
+Hilbert space, \(E:M\to A\) a specified normal conditional expectation
+onto an abelian subalgebra, \(T\in M\) and \(a\in A\). We seek a
+unitary \(U\in M\) with \(E(U^*TU)=a\). The test below uses matrix
+entries of the given operators and a common sequence of cutoffs.
+It applies to arbitrary spectral type.
+
+Write \(J_n\) for the first \(n\) coordinates in a fixed basis
+\((e_i)\), viewed as a projection. Choose contractions \(C_l\)
+strongly dense in the unit ball of \(M'\). This is possible because
+on bounded sets the strong topology embeds via the basis vectors
+into a countable product of separable metric spaces.
+Enumerate the matrix-entry functionals of \(E\) on \(M\) as
+\(\ell_l\), and the corresponding entries of \(a\) as \(\alpha_l\).
+For each \(s\) fix \(m_s\ge s\) and linear functionals \(b_{ls}\)
+on \(B(J_{m_s}H)\), \(l\le s\), such that
+\[
+   |\ell_l(Y)-b_{ls}(J_{m_s}YJ_{m_s})|\le\|Y\|/s
+                           \qquad(Y\in M).
+\]
+Indeed, each normal functional extends to a trace-class pairing on
+\(B(H)\) by ultraweak continuity and linear extension. Its representing
+trace-class operator is approximated in trace norm by finite corners.
+For the ordinary basis diagonal use just its diagonal entries,
+\(m_s=s\) and exact entry functionals. Put
+\[
+         h_s=\max\{1,\max_{l\le s}\|b_{ls}\|\},\qquad
+         \eta_s=(s h_s\sqrt{m_s})^{-1}.
+\]
+
+\begin{theorem}[A common sequence of cutoffs]\label{thm:general}
+Exact attainment is equivalent to the following condition.
+There exists one strictly increasing integer sequence \(n_s\ge m_s\)
+such that for every \(N\) some contraction \(V\) on \(J_NH\)
+has the following property. For every \(n_s\le N\), the compression
+\(W=J_{n_s}VJ_{n_s}\), extended by zero, satisfies
+\begin{equation}\label{eq:general}
+ \begin{aligned}
+  \min\{\|We_i\|^2,\|W^*e_i\|^2\}
+        &\ge1-\eta_s^2 &&(i\le m_s),\\
+  |\langle(W C_l-C_l W)e_i,e_j\rangle|
+        &\le2\eta_s &&(i,j,l\le s),\\
+  |b_{ls}(J_{m_s}W^*TWJ_{m_s})-\alpha_l|
+        &\le3\|T\|/s &&(l\le s).
+ \end{aligned}
+\end{equation}
+For \(M=B(H)\) omit the commutator test. For a finite tuple use
+the same matrices and cutoffs with the last test for each coordinate.
+In finite dimension projections stabilize at \(I\) and only existing
+basis indices are tested.
+\end{theorem}
+
+\begin{proof}
+Given \(U\), choose \(n_s\) successively so that the tails beyond
+\(n_s\) of \(Ue_i\) and \(U^*e_i\) have norms at most \(\eta_s\)
+for \(i\le m_s\). Put \(V=J_N UJ_N\). Then \(W=J_{n_s}UJ_{n_s}\).
+The first inequality follows immediately. Since \(U\) commutes
+with \(C_l\), the error in the second line is bounded by
+\(\|(U-W)e_i\|+\|(U^*-W^*)e_j\|\). Finally
+\(\|(U-W)J_{m_s}\|\le\sqrt{m_s}\eta_s\) by the column bounds.
+Together with the functional approximation the error in the last
+line is at most
+\[
+              \|T\|/s+2h_s\|T\|\sqrt{m_s}\eta_s=3\|T\|/s.
+\]
+
+Conversely, pass to an entrywise convergent subsequence in the
+lengths \(N\), giving a contraction \(U\). Each fixed test survives
+with \(W=J_{n_s}UJ_{n_s}\) because it uses only entries within a
+fixed finite corner. The first line forces every column of \(U\)
+and \(U^*\) to have norm one. Hence \(I-U^*U\) and \(I-UU^*\)
+are positive with zero diagonal, so both vanish. Strong convergence
+of the compressions in the second line gives commutation with every
+\(C_l\). By strong density and the bicommutant theorem, \(U\in M\).
+Now the first line gives exactly the row and column tail bounds used
+above. The same functional estimate and the third line imply
+\[
+              |\ell_l(U^*TU)-\alpha_l|\le6\|T\|/s\qquad(s\ge l).
+\]
+Let \(s\) tend to infinity to conclude.
+\end{proof}
+
+\paragraph{Why the cutoffs are shared.}
+For the projection onto the first basis vector in \(\ell^2\), each
+finite prefix of the zero sequence can be realized by a permutation
+moving that direction farther out. The entire zero sequence is
+impossible. Even with infinite rank and corank the sequence
+\[
+                     \tfrac12,0,1,0,1,\ldots
+\]
+has all prefixes realizable. Place a second \(1/2\) beyond the
+prefix and use one rotated pair. In the full sequence the endpoint
+rows leave only one dimension, and \eqref{eq:integer} fails for
+the remaining entry. Both examples lose essential information if
+cutoffs are chosen anew for each length.
+
+\paragraph{A formulation by deletion.}
+For any of the tests with shared cutoffs, take the empty string and
+all admissible finite strings \((n_1,\ldots,n_s)\) that pass at length
+\(n_s\) with these cutoffs. Compression gives feasibility for shorter
+prefixes. Simultaneously delete strings with no immediate surviving
+extension at successor stages, and intersect at limit stages. The
+condition is survival of the empty string through every countable
+ordinal. Indeed, an infinite branch survives by induction. Conversely,
+there are only countably many strings. The supremum of their countable
+deletion stages is countable, after which the survivors are stable.
+A surviving root therefore admits an infinite branch by successively
+taking the least surviving extension. Every intermediate length
+passes by compression from a longer one.
+
+For fixed cutoffs and a fixed length, one can write all matrix
+conditions using real and imaginary entries in \([-1,1]\), expressing
+positivity by principal minors. Sum the absolute equation errors and
+the negative parts of the inequalities written with sign \(\ge0\).
+The minima on successively finer dyadic grids converge to zero exactly
+when feasibility holds, by continuity and compactness. Neither this
+description nor deletion supplies an effective bound for the common
+sequence.
+
+\newpage
+\subsection{A semifinite allocation criterion}
+
+Let \(M\) now be a countably decomposable type \(\II_\infty\) factor
+with faithful normal semifinite trace. Assume the trace on the masa
+\(A\) is semifinite and \(E_A\) preserves it. For a bounded atomic
+tuple \(X=\sum_j\lambda_jP_j\) as in \thmref{thm:atomic}, the exact
+criterion is existence of \(h_j\in A_+\) satisfying
+\[
+         \sum_j h_j=1,\qquad a=\sum_j\lambda_jh_j,\qquad
+                      \tau(h_j)=\tau(P_j)
+\]
+with infinite traces allowed. Necessity follows by taking expectations
+of the conjugated spectral projections.
+
+For sufficiency, partition the target into countably many nonzero
+finite-trace projections \(f_l\in A\). Divide \(P_j\) into projections
+\(P_{jl}\) of traces \(\tau(f_lh_j)\). For an infinite projection,
+first use semifiniteness and a maximal orthogonal family to partition
+it into finite-trace projections, countably many by hypothesis. Match
+the corresponding consecutive intervals on the half-line to those
+with lengths \(\tau(f_lh_j)\), subdividing and regrouping the cuts.
+For each \(l\) the source projection \(\sum_jP_{jl}\) has the same
+finite trace as \(f_l\). Identify these two corners and apply
+\thmref{thm:atomic} with normalized trace and allocation \(f_l h_j\).
+The strong orthogonal sum of the resulting partial isometries is a
+unitary giving the desired diagonal.
+
+\section*{Open questions}
+
+In \thmref{thm:transport} the affine spaces are countable in number.
+For a normal source the case of continuously varying lines presents
+a particular difficulty. Section~\ref{sec:equal} shows that even
+parallel lines can carry a spatial obstruction. What additional
+intertwining data, together with a transport, characterize attainment
+for general diffuse joint spectral measures?
+
+For the triangle, \thmref{thm:sections} uses a common sequence of
+cutoffs when a missing edge has a divergent pair sum. Can a condition
+on the rows replace the search for this sequence? A separate extremal
+problem is to determine \(T_*(a,b,c)\) throughout the triangle.
+In particular, can additional dimensions lower the three-dimensional
+minimum in \eqref{eq:upper}?
+
+\section*{Author contributions and AI disclosure}
+
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt plus 1pt minus 1pt}
+
+\bibitem{AMRS}
+J.~Antezana, P.~Massey, M.~Ruiz and D.~Stojanoff,
+\href{https://doi.org/10.1215/ijm/1258138428}{\emph{The Schur--Horn theorem
+for operators and frames with prescribed norms and frame operator}},
+Illinois J. Math. \textbf{51} (2007), 537--560.
+
+\bibitem{AM}
+M.~Argerami and P.~Massey,
+\href{https://doi.org/10.1512/iumj.2007.56.3113}{\emph{A Schur--Horn
+theorem in \(\II_1\) factors}},
+Indiana Univ. Math. J. \textbf{56} (2007), 2051--2060.
+
+\bibitem{AMcarp}
+M.~Argerami and P.~Massey,
+\href{https://doi.org/10.1090/S0002-9939-09-09999-7}{\emph{Towards the
+carpenter's theorem}},
+Proc. Amer. Math. Soc. \textbf{137} (2009), 3679--3687.
+
+\bibitem{Arv}
+W.~Arveson,
+\href{https://doi.org/10.1073/pnas.0605367104}{\emph{Diagonals of normal
+operators with finite spectrum}},
+Proc. Natl. Acad. Sci. USA \textbf{104} (2007), 1152--1158.
+
+\bibitem{AK}
+W.~Arveson and R.~V.~Kadison,
+\href{https://doi.org/10.1090/conm/414/07814}{\emph{Diagonals of
+self-adjoint operators}}, in \emph{Operator Theory, Operator Algebras,
+and Applications}, Contemp. Math. \textbf{414}, Amer. Math. Soc.,
+Providence, RI, 2006, \mbox{247--263}.
+
+\bibitem{BJ}
+M.~Bownik and J.~Jasper,
+\href{https://doi.org/10.1090/S0002-9947-2015-06317-X}{\emph{The
+Schur--Horn theorem for operators with finite spectrum}},
+Trans. Amer. Math. Soc. \textbf{367} (2015), 5099--5140.
+
+\bibitem{CFY}
+X.~Cao, J.~Fang and Z.~Yao,
+\href{https://doi.org/10.1016/j.jfa.2024.110568}{\emph{On finite sums
+of projections and Dixmier's averaging theorem for type \(\II_1\)
+factors}}, J. Funct. Anal. \textbf{287} (2024), article 110568.
+
+\bibitem{DFHS}
+K.~J.~Dykema, J.~Fang, D.~W.~Hadwin and R.~R.~Smith,
+\href{https://doi.org/10.1215/ijm/1399395834}{\emph{The carpenter and
+Schur--Horn problems for masas in finite factors}},
+Illinois J. Math. \textbf{56} (2012), 1313--1329.
+
+\bibitem{Horn}
+A.~Horn,
+\href{https://doi.org/10.2307/2372705}{\emph{Doubly stochastic matrices
+and the diagonal of a rotation matrix}},
+Amer. J. Math. \textbf{76} (1954), 620--630.
+
+\bibitem{KadI}
+R.~V.~Kadison,
+\href{https://doi.org/10.1073/pnas.032677199}{\emph{The Pythagorean
+theorem. I. The finite case}},
+Proc. Natl. Acad. Sci. USA \textbf{99} (2002), 4178--4184.
+
+\bibitem{KadII}
+R.~V.~Kadison,
+\href{https://doi.org/10.1073/pnas.032677299}{\emph{The Pythagorean
+theorem. II. The infinite discrete case}},
+Proc. Natl. Acad. Sci. USA \textbf{99} (2002), 5217--5222.
+
+\bibitem{KS}
+M.~Kennedy and P.~Skoufranis,
+\href{https://doi.org/10.1112/plms/pdv030}{\emph{The Schur--Horn problem
+for normal operators}}, Proc. Lond. Math. Soc. (3) \textbf{111}
+(2015), 354--380.
+
+\bibitem{MR}
+P.~Massey and M.~Ravichandran,
+\href{https://doi.org/10.1112/plms/pdv067}{\emph{Multivariable
+Schur--Horn theorems}}, Proc. Lond. Math. Soc. (3) \textbf{112}
+(2016), 206--234.
+
+\bibitem{Rav}
+M.~Ravichandran, \emph{The Schur--Horn theorem in von Neumann algebras},
+preprint, 2012, revised 2014,
+\href{https://arxiv.org/abs/1209.0909v3}{arXiv:1209.0909v3}.
+
+\bibitem{Uyar}
+Ali Uyar,
+\href{https://aliuyar.dev/math/massey-ravichandran-multivariable-carpenter/}%
+{\emph{The multivariable Carpenter theorem}},
+preprint, December 20, 2026,
+\href{https://aliuyar.dev/math/massey-ravichandran-multivariable-carpenter/}{aliuyar.dev}.
+Zenodo, \mbox{\doi{10.5281/zenodo.25442127}}.
+
+\end{thebibliography}
+\endgroup
+\end{document}
